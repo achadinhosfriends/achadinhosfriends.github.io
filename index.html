@@ -155,7 +155,7 @@ function texto(p){const d=D.atualizado.slice(8,10)+'/'+D.atualizado.slice(5,7),p
  if(rede==='Stories')return `Publicidade: link de afiliado\n\nStory 1\n${p.gancho}\n\nStory 2\n${p.beneficio}.\n\nStory 3\n${pr}\nNota ${N(p.nota)}, com ${N(p.avaliacoes)} avaliações\nFigurinha de link: ${p.link||'[cole o seu link de afiliado]'}\n\n${av}`;
  if(rede==='Facebook')return `Publicidade: link de afiliado\n\n${p.gancho}\n\n${p.nome}\n${p.beneficio}.\n\nNota ${N(p.nota)} de 5, com ${N(p.avaliacoes)} avaliações de compradores.\nPor ${pr}\n\nLink: ${p.link||'[cole o seu link de afiliado]'}\n\n${av}`;
  return `Publicidade: link de afiliado\n\n${p.gancho}.\n\n${p.beneficio}.\nNota ${N(p.nota)} de 5, com ${N(p.avaliacoes)} avaliações de compradores.\n\n${p.nome}\nPor ${pr}\n\nO link está na bio de @achadinhosfriends.br. Marca um amigo que precisa disso.\n\n${av}\n${tag(p)}`}
-const img=u=>new Promise((k,n)=>{const i=new Image;i.onload=()=>k(i);i.onerror=n;i.src=u});
+const img=u=>new Promise((k,n)=>{const i=new Image;i.crossOrigin='anonymous';i.onload=()=>k(i);i.onerror=n;i.src=u});
 function quebra(c,t,w){const o=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){o.push(l);l=x}else l=n}o.push(l);return o}
 const DUR=12,ez=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},vi=(t,a,b)=>ez((t-a)/.45)*ez((b-t)/.45);let gravando=false;
 function quadro(c,p,i,t){const w=1080,h=1920,M=80,fundo='#eeede8',cor='#141815',cheio=p.modo==='b'||fotos[p.id],Y0=640;c.globalAlpha=1;c.fillStyle=fundo;c.fillRect(0,0,w,h);
